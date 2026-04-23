@@ -86,14 +86,14 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
  	state->sd.ctrl_handler = &state->ctrl_hdl;
  	if (state->ctrl_hdl.error) {
  		int err = state->ctrl_hdl.error;
-@@ -840,6 +866,10 @@ static int adv7180_set_pad_format(struct
- 			adv7180_set_power(state, false);
- 			adv7180_set_field_mode(state);
- 			adv7180_set_power(state, true);
-+			if (state->chip_info->flags & ADV7180_FLAG_MIPI_CSI2)
-+				__v4l2_ctrl_s_ctrl(state->link_freq,
-+						   (state->field == V4L2_FIELD_NONE) ?
-+						   I2P_IDX : INTERLACED_IDX);
- 		}
+@@ -867,6 +893,10 @@ static int adv7180_set_pad_format(struct
+ 
+ 	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
+ 		state->field = format->format.field;
++		if (state->chip_info->flags & ADV7180_FLAG_MIPI_CSI2)
++			__v4l2_ctrl_s_ctrl(state->link_freq,
++					   (state->field == V4L2_FIELD_NONE) ?
++					   I2P_IDX : INTERLACED_IDX);
  	} else {
  		framefmt = v4l2_subdev_get_try_format(sd, sd_state, 0);
+ 		*framefmt = format->format;

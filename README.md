@@ -2,10 +2,10 @@
 A MANET (Mobile Ad-Hoc Network) is a self-forming wireless mesh where each node connects directly without centralized infrastructure. This technology is especially useful in the civilian space for search and rescue, disaster response, airsoft events, and any disconnected communications scenario. Designed to be budget-friendly with excellent long-range performance. The build is designed to integrate with ATAK over multicast, but works equally well over standard IP and internet links.
 
 **Software Specifications**
-- OpenWRT 24.10 Base
-- Linux Kernel 6.6.102
-- Wifi Drivers back-ported from 6.12.6
-- Morse Micro Drivers 1.16
+- OpenWrt 24.10 base
+- Linux kernel 6.6.133
+- Wi-Fi backports 6.12.61
+- Morse Micro drivers 1.16.4
 
 ## Supported Hardware
 ### SBC
@@ -20,10 +20,10 @@ A MANET (Mobile Ad-Hoc Network) is a self-forming wireless mesh where each node 
 
 | Device              | Status    | Interface  | MM Chipset | Notes                                 |
 |---------------------|-----------|------------|------------|---------------------------------------|
-| Wio-WM6108 + WM1302 | ✅ Tested |   SPI      | 6108       | Best performing with HaLow currently  |
-| Silex SX-SDMAH      | ✅ Tested |   SDIO     | 6108       | Very low dBm and high amount of noise |
-| Alfa AHPI6108E      | ✅ Tested |   SDIO     | 6108       | Decent performance                    |
-| TBD                 | ✅ Tested |   USB      | 8108       | Great performance                     |
+| Wio-WM6108 + WM1302 | ✅ Tested | SPI        | 6108       | Best performing with HaLow currently  |
+| Silex SX-SDMAH      | ✅ Tested | SDIO       | 6108       | Very low dBm and high amount of noise |
+| Alfa AHPI6108E      | ✅ Tested | SDIO       | 6108       | Decent performance                    |
+| Morse MM8108 eval   | ✅ Tested | USB        | 8108       | Great performance                     |
 
 ## Building OpenMANET Firmware
 ### Dependencies
@@ -63,8 +63,15 @@ For verbose compilation, consider using
 > make -j8 V=sc 2>&1 | tee log.txt
 ```
 
-Once the build is complete a compiled image can be found in `bin/target/<platform>/<target>/`
+Once the build is complete, images and package feeds are written under `bin/targets/bcm27xx/bcm2711/`.
+
+Current BCM2711 outputs include:
+- `openmanet-1.6.5-rpi4-mm6108-spi-squashfs-sysupgrade.img.gz`
+- `openmanet-1.6.5-rpi4-mm6108-sdio-squashfs-sysupgrade.img.gz`
+- `openmanet-1.6.5-rpi4-mm8108-usb-squashfs-sysupgrade.img.gz`
 
 ### Extending OpenMANET
 
-If you want to contribute a custom package for OpenMANET, and can build it as an OpenWRT package, feel free to open a pull request in the [OpenMANET Packages Repository](https://github.com/OpenMANET/packages).
+If you want to contribute a custom package for OpenMANET, and can build it as an OpenWrt package, feel free to open a pull request in the [OpenMANET Packages Repository](https://github.com/OpenMANET/packages).
+
+Contributor workflow notes live in [AGENTS.md](AGENTS.md).
